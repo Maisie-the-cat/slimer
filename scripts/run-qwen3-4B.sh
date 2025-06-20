@@ -15,6 +15,9 @@ set -ex
 # will prevent ray from buffering stdout/stderr
 export PYTHONBUFFERED=16
 
+# put wandb key here if error
+# export WANDB_KEY="abcdefg"
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 source "${SCRIPT_DIR}/models/qwen3-4B.sh"
 
@@ -33,9 +36,7 @@ ROLLOUT_ARGS=(
    --label-key label
    --apply-chat-template
    --rollout-shuffle
-
    --rm-type deepscaler
-
    --num-rollout 3000
    --rollout-batch-size 32
    --n-samples-per-prompt 8
@@ -44,6 +45,15 @@ ROLLOUT_ARGS=(
 
    --global-batch-size 256
    --balance-data
+   --sampling-batch-size 32
+   
+   # --partial-rollout
+   # --partial-rollout-min-response-length 20
+   # --partial-rollout-min-tokens 8
+   # --partial-rollout-mix-ratio 0.75 
+   # --over-sampling-filter-path slime.rollout.filter_hub.over_sampling_filters.sort_by_reward_std
+   # --over-sampling-filter-input-size 48
+   --dynamic-sampling-filter-path slime.rollout.filter_hub.dynamic_sampling_filters.check_reward_nonzero_std
 )
 
 EVAL_ARGS=(
