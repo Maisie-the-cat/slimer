@@ -1,8 +1,7 @@
-import json
 import os
-import subprocess
 
 import slime.utils.misc as U
+from slime.utils.external_utils.command_utils import execute_train, get_default_wandb_args
 
 MODEL_NAME = os.environ.get("SLIME_SCRIPT_MODEL_NAME", "Qwen3-VL-2B-Instruct")
 assert MODEL_NAME in {"Qwen2.5-VL-3B-Instruct", "Qwen3-VL-2B-Instruct", "Qwen3-VL-4B-Instruct", "Qwen3-VL-8B-Instruct"}
@@ -10,19 +9,6 @@ assert MODEL_NAME in {"Qwen2.5-VL-3B-Instruct", "Qwen3-VL-2B-Instruct", "Qwen3-V
 NUM_GPUS = int(os.environ.get("SLIME_SCRIPT_NUM_GPUS", "1"))
 EXTERNAL_RAY = int(os.environ.get("SLIME_SCRIPT_EXTERNAL_RAY", "0"))
 MASTER_ADDR = os.environ.get("MASTER_ADDR", "127.0.0.1")
-
-
-def detect_nvlink():
-    """Detect if NVLink is available on the system."""
-    try:
-        result = subprocess.run(["nvidia-smi"], capture_output=True, text=True, check=True)
-        nvlink_count = result.stdout.count("NVLink")
-        has_nvlink = 1 if nvlink_count > 0 else 0
-        print(f"HAS_NVLINK: {has_nvlink} (detected {nvlink_count} NVLink references)")
-        return has_nvlink
-    except Exception as e:
-        print(f"Failed to detect NVLink: {e}")
-        return 0
 
 
 def prepare():
@@ -34,8 +20,6 @@ def prepare():
 
 
 def execute():
-    # Detect NVLink for optimized NCCL settings
-    has_nvlink = detect_nvlink()
 
     ckpt_args = f"--hf-checkpoint /root/models/{MODEL_NAME} "
 
@@ -57,7 +41,7 @@ def execute():
 
     eval_args = (
         # "--eval-interval 20 "
-        "--eval-prompt-data geo3k-test /root/datasets/geo3k_imgurl/test.parquet "
+        "--eval-prompt-data geo3k /root/datasets/geo3k_imgurl/test.parquet "
         "--n-samples-per-eval-prompt 1 "
         "--eval-max-response-len 4096 "
         "--eval-top-k 1 "
@@ -100,14 +84,6 @@ def execute():
         "--attn-implementation flash_attention_3 "
     )
 
-    wandb_args = (
-        "--use-wandb "
-        "--wandb-project geo3k-vlm "
-        "--wandb-group geo3k-vlm "
-        "--wandb-key ${WANDB_API_KEY} "
-        "--disable-wandb-random-suffix "
-    )
-
     misc_args = "--actor-num-nodes 1 " f"--actor-num-gpus-per-node {NUM_GPUS} " "--colocate "
 
     # misc_args += (
@@ -139,7 +115,7 @@ def execute():
         f"{fsdp_args} "
         f"{eval_args} "
         f"{misc_args} "
-        f"{wandb_args} "
+        f"{get_default_wandb_args(__file__)} "
         # f"{true_on_policy_args} "
     )
 
@@ -164,27 +140,12 @@ def execute():
             f"ray start --head --node-ip-address {MASTER_ADDR} --num-gpus {NUM_GPUS} "
             f"--disable-usage-stats --dashboard-host=0.0.0.0 --dashboard-port=8265"
         )
-
-    # Prepare runtime environment
-    runtime_env_json = json.dumps(
-        {
-            "env_vars": {
-                "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-                "NCCL_NVLS_ENABLE": str(has_nvlink),
-                # **true_on_policy_envs,
-                # "SGLANG_DUMPER_ENABLE": "0",
-                # "SGLANG_TEMP_UTILS_ENABLE_DEBUG_PRINT": "0",
-            }
-        }
-    )
-
     # Submit Ray job
-    U.exec_command(
-        f"export no_proxy=127.0.0.1 && export PYTHONBUFFERED=16 && "
-        f'ray job submit --address="http://127.0.0.1:8265" '
-        f"--runtime-env-json='{runtime_env_json}' "
-        f"-- python3 /root/slime/train.py "
-        f"{train_args}"
+    execute_train(
+        train_args=train_args,
+        num_gpus_per_node=NUM_GPUS,
+        megatron_model_type=None,
+        extra_env_vars={},
     )
 
 
