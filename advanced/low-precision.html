@@ -2,13 +2,13 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="../../" >
+<html lang="en" data-content_root="../" >
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FP8 training examples &#8212; slime</title>
+    <title>Low Precision Training &#8212; slime</title>
   
   
   
@@ -18,38 +18,40 @@
   </script>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
 
   
-  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom_log.css?v=ad20845f" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=ad20845f" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=e645c8fa"></script>
-    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=ccdb6887"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '_examples_synced/low_precision/README';</script>
-    <script src="../../_static/js/lang-toggle.js?v=8d03b7be"></script>
-    <link rel="icon" href="../../_static/logo.ico"/>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" />
+    <script>DOCUMENTATION_OPTIONS.pagename = 'advanced/low-precision';</script>
+    <script src="../_static/js/lang-toggle.js?v=8d03b7be"></script>
+    <link rel="icon" href="../_static/logo.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fault Tolerance" href="fault-tolerance.html" />
+    <link rel="prev" title="Speculative Decoding" href="speculative-decoding.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
     <meta name="docbuild:last-update" content="Jan 16, 2026"/>
@@ -82,7 +84,7 @@
     <div class="search-button__overlay"></div>
     <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
-      action="../../search.html"
+      action="../search.html"
       method="get">
   <i class="fa-solid fa-magnifying-glass"></i>
   <input type="search"
@@ -113,8 +115,6 @@
       
       
       
-        
-      
       <div class="bd-sidebar-primary bd-sidebar">
         
 
@@ -133,7 +133,7 @@
     
   
 
-<a class="navbar-brand logo" href="../../index.html">
+<a class="navbar-brand logo" href="../index.html">
   
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../../_static/logo.jpg" class="logo__image only-light" alt="slime - Home"/>
-    <script>document.write(`<img src="../../_static/logo.jpg" class="logo__image only-dark" alt="slime - Home"/>`);</script>
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt="slime - Home"/>
+    <script>document.write(`<img src="../_static/logo.jpg" class="logo__image only-dark" alt="slime - Home"/>`);</script>
   
   
 </a></div>
@@ -164,54 +164,55 @@
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Get Started</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../get_started/quick_start.html">Quick Start</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../get_started/usage.html">Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../get_started/customization.html">Customization Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../get_started/qa.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/usage.html">Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/customization.html">Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/qa.html">FAQ</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dense</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../examples/qwen3-4B.html">Qwen3-4B with 8xH100</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/glm4-9B.html">GLM4-9B with 8xH100</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/qwen3-4B.html">Qwen3-4B with 8xH100</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/glm4-9B.html">GLM4-9B with 8xH100</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">MoE</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../examples/qwen3-30B-A3B.html">Qwen3-30B-A3B with 8xH100</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/glm4.5-355B-A32B.html">GLM-4.5 with 64xH100</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/deepseek-r1.html">DeepSeek R1 with 128xH100</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/qwen3-30B-A3B.html">Qwen3-30B-A3B with 8xH100</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/glm4.5-355B-A32B.html">GLM-4.5 with 64xH100</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/deepseek-r1.html">DeepSeek R1 with 128xH100</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Features</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../reproducibility/README.html">Reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advanced/speculative-decoding.html">Speculative Decoding</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advanced/fault-tolerance.html">Fault Tolerance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advanced/arch-support-beyond-megatron.html">Supporting Model Architectures Beyond Megatron-LM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advanced/pd-disaggregation.html">PD Disaggregation</a></li>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/reproducibility/README.html">Reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speculative-decoding.html">Speculative Decoding</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Low Precision Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fault-tolerance.html">Fault Tolerance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd-disaggregation.html">PD Disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arch-support-beyond-megatron.html">Supporting Model Architectures Beyond Megatron-LM</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Usage</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../examples/qwen3-4b-base-openhermes.html">SFT Qwen3-4B-Base</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../search-r1/README.html">Search-R1 lite</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../fully_async/README.html">Fully Asynchronous Rollout Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../retool/README.html">Retool: from SFT to RL</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../multi_agent/README.html">Multi-Agent RL</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../on_policy_distillation/README.html">On-Policy Distillation Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/qwen3-4b-base-openhermes.html">SFT Qwen3-4B-Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/search-r1/README.html">Search-R1 lite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/fully_async/README.html">Fully Asynchronous Rollout Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/retool/README.html">Retool: from SFT to RL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/multi_agent/README.html">Multi-Agent RL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_examples_synced/on_policy_distillation/README.html">On-Policy Distillation Example</a></li>
 
 
 
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/debug.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guide/debug.html">Debugging</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware Platforms</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../platform_support/amd_tutorial.html">AMD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform_support/amd_tutorial.html">AMD</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Blogs</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../blogs/release_v0.1.0.html">v0.1.0: Redefining High-Performance RL Training Frameworks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../blogs/introducing_slime.html">slime: An SGLang-Native Post-Training Framework for RL Scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../blogs/release_v0.1.0.html">v0.1.0: Redefining High-Performance RL Training Frameworks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../blogs/introducing_slime.html">slime: An SGLang-Native Post-Training Framework for RL Scaling</a></li>
 </ul>
 
     </div>
@@ -283,7 +284,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/blob/main/_examples_synced/low_precision/README.md?plain=1" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/blob/main/advanced/low-precision.md?plain=1" target="_blank"
    class="btn btn-sm btn-source-file-button dropdown-item"
    title="Show source"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -300,7 +301,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/edit/main/_examples_synced/low_precision/README.md" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/edit/main/advanced/low-precision.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -317,7 +318,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2F_examples_synced/low_precision/README.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2Fadvanced/low-precision.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -347,7 +348,7 @@
       
       
       
-      <li><a href="../../_sources/_examples_synced/low_precision/README.md" target="_blank"
+      <li><a href="../_sources/advanced/low-precision.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -431,7 +432,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>FP8 training examples</h1>
+    <h1>Low Precision Training</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -441,17 +442,15 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files">Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-explanation">Quick Explanation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#todo">TODO</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#int4-training-examples">INT4 Training Examples</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Files</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Quick Start</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-huggingface-weights-to-int4">1. Convert HuggingFace Weights to INT4</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#start-int4-training">2. Start INT4 Training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8-rollout-and-bf16-training">FP8 rollout and BF16 training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8-rollout-and-fp8-training">FP8 rollout and FP8 training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-explanation">Quick Explanation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo">TODO</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#int4-qat-training">INT4 QAT Training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Quick Start</a></li>
 </ul>
 </li>
 </ul>
@@ -465,20 +464,33 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="fp8-training-examples">
-<h1>FP8 training examples<a class="headerlink" href="#fp8-training-examples" title="Link to this heading">#</a></h1>
-<p>This is an example of FP8 training and FP8 inference. Under FP8 training and inference, it can achieve more efficient inference throughput and lower training-inference mismatch, resulting in more stable training. More details can be found in <a class="reference external" href="https://lmsys.org/blog/2025-11-25-fp8-rl/">this blog</a>.</p>
-<section id="files">
-<h2>Files<a class="headerlink" href="#files" title="Link to this heading">#</a></h2>
+  <section class="tex2jax_ignore mathjax_ignore" id="low-precision-training">
+<h1>Low Precision Training<a class="headerlink" href="#low-precision-training" title="Link to this heading">#</a></h1>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">run-qwen3-4b-fp8.sh</span></code>: example launch script with Qwen3‑4B in FP8.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">run-qwen3-30b-a3b-fp8-two-nodes.sh</span></code>: example launch script for running Qwen3‑30B‑A3B in FP8 across two nodes.</p></li>
+<li><p><a class="reference internal" href="#fp8-rollout-and-fp8-training"><span class="std std-ref">FP8 rollout and FP8 training</span></a></p></li>
+<li><p><a class="reference internal" href="#fp8-rollout-and-fp8-training"><span class="std std-ref">FP8 rollout and FP8 training</span></a></p></li>
+<li><p><a class="reference internal" href="#int4-qat-training"><span class="std std-ref">INT4 QAT Training</span></a></p></li>
 </ul>
+<section id="fp8-rollout-and-bf16-training">
+<h2>FP8 rollout and BF16 training<a class="headerlink" href="#fp8-rollout-and-bf16-training" title="Link to this heading">#</a></h2>
+<p>You can run FP8 rollout simply by setting <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> with an blockwise quantized huggingface checkpoint, which can be converted by:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/convert_hf_to_fp8.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-dir<span class="w"> </span><span class="nv">$BF16_MODEL</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--save-dir<span class="w"> </span><span class="nv">$FP8_model</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--strategy<span class="w"> </span>block<span class="w"> </span>--block-size<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-workers<span class="w"> </span><span class="m">4</span>
+</pre></div>
+</div>
+<p>Please ensure that the converted checkpoint points to a directory where the <code class="docutils literal notranslate"><span class="pre">config.json</span></code> contains the correct <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> so that slime can automatically use FP8 quantization during weight updates.</p>
 </section>
+<section id="fp8-rollout-and-fp8-training">
+<h2>FP8 rollout and FP8 training<a class="headerlink" href="#fp8-rollout-and-fp8-training" title="Link to this heading">#</a></h2>
+<p>We also observed that under FP8 training and inference, it can achieve more efficient inference throughput and lower training-inference mismatch, resulting in more stable training. More details can be found in <a class="reference external" href="https://lmsys.org/blog/2025-11-25-fp8-rl/">this blog</a>.</p>
 <section id="quick-start">
-<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<h3>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
-<li><p>Check if your training script is properly configured.</p></li>
+<li><p>Convert your HuggingFace model weights to FP8 format using the above <code class="docutils literal notranslate"><span class="pre">tools/convert_hf_to_fp8.py</span></code>.</p></li>
+<li><p>Setting up the running script:</p></li>
 </ol>
 <p>For training tasks, we need to add these flags:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>--fp8-format<span class="w"> </span>e4m3
@@ -488,30 +500,23 @@ document.write(`
 </div>
 <p>Then ensure the <code class="docutils literal notranslate"><span class="pre">NVTE_FP8_BLOCK_SCALING_FP32_SCALES</span></code> environment variable is enabled.</p>
 <p>Note that only <code class="docutils literal notranslate"><span class="pre">Linear</span></code> and <code class="docutils literal notranslate"><span class="pre">GroupLinear</span></code> layers in TransformerEngine use fp8 format. <code class="docutils literal notranslate"><span class="pre">embedding</span></code> and <code class="docutils literal notranslate"><span class="pre">lm_head</span></code> remain in their original precision. If <code class="docutils literal notranslate"><span class="pre">--fp8-param-gather</span></code> is not enabled, weights in TransformerEngine remain in bf16 format, only being cast to fp8 format during <code class="docutils literal notranslate"><span class="pre">GEMM</span></code> or <code class="docutils literal notranslate"><span class="pre">GroupGEMM</span></code> operations.</p>
-<ol class="arabic simple" start="2">
-<li><p>Convert your HuggingFace model weights to FP8 format.</p></li>
-</ol>
-<p>You can use <code class="docutils literal notranslate"><span class="pre">tools/convert_hf_to_fp8.py</span></code> to convert bf16 weights to fp8 format. Ensure that the <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> parameter points to a directory where the <code class="docutils literal notranslate"><span class="pre">config.json</span></code> contains the correct <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>. slime will automatically use FP8 quantization during weight updates.</p>
 <ol class="arabic simple" start="3">
-<li><p>Start FP8 training.</p></li>
+<li><p>Start FP8 training with</p></li>
 </ol>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">slime</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Qwen3-4B Int4 training</span>
+bash<span class="w"> </span>scripts/low_precision/run-qwen3-4b-fp8.sh
 
-<span class="c1"># Qwen3‑4B FP8 training (single node)</span>
-<span class="n">bash</span> <span class="n">examples</span><span class="o">/</span><span class="n">low_precision</span><span class="o">/</span><span class="n">run</span><span class="o">-</span><span class="n">qwen3</span><span class="o">-</span><span class="mi">4</span><span class="n">b</span><span class="o">-</span><span class="n">fp8</span><span class="o">.</span><span class="n">sh</span>
-
-<span class="c1"># Qwen3‑30B‑A3B FP8 training (two nodes)</span>
-<span class="n">bash</span> <span class="n">examples</span><span class="o">/</span><span class="n">low_precision</span><span class="o">/</span><span class="n">run</span><span class="o">-</span><span class="n">qwen3</span><span class="o">-</span><span class="mi">30</span><span class="n">b</span><span class="o">-</span><span class="n">a3b</span><span class="o">-</span><span class="n">fp8</span><span class="o">-</span><span class="n">two</span><span class="o">-</span><span class="n">nodes</span><span class="o">.</span><span class="n">sh</span>
+<span class="c1"># Qwen3-30B-A3B (2 nodes)</span>
+bash<span class="w"> </span>scripts/low_precision/run-qwen3-30b-a3b-fp8.sh
 </pre></div>
 </div>
-<p>Following the above command will launch FP8 training.</p>
 <ol class="arabic simple" start="4">
 <li><p>Use the saved checkpoint for evaluation.</p></li>
 </ol>
 <p>Note that TransformerEngine does not specifically save FP8 quantized weights; the saved torch dist remains in original precision (usually bf16). If you want to evaluate under FP8, you need to convert the checkpoint from <code class="docutils literal notranslate"><span class="pre">torch_dist</span></code> to HuggingFace format, then convert to FP8 HuggingFace format.</p>
 </section>
 <section id="quick-explanation">
-<h2>Quick Explanation<a class="headerlink" href="#quick-explanation" title="Link to this heading">#</a></h2>
+<h3>Quick Explanation<a class="headerlink" href="#quick-explanation" title="Link to this heading">#</a></h3>
 <p>Here’s a quick explanation of how FP8 training is currently implemented in slime:</p>
 <ol class="arabic simple">
 <li><p>Initialization: If FP8 recipe is enabled, layers will be built in FP8 context.</p></li>
@@ -521,42 +526,34 @@ document.write(`
 </ol>
 </section>
 <section id="todo">
-<h2>TODO<a class="headerlink" href="#todo" title="Link to this heading">#</a></h2>
+<h3>TODO<a class="headerlink" href="#todo" title="Link to this heading">#</a></h3>
 <p>Currently, FP8 is far from being a complete feature and still has the following bugs, for examples:</p>
 <ul class="simple">
 <li><p>FP8 weights (<code class="docutils literal notranslate"><span class="pre">--fp8-param-gather</span></code>) can provide memory savings benefits, but currently FP8 weights must be used with TransformerEngine’s FusedAdam, which conflicts with the commonly used Adam CPU offload technique in Megatron-LM.</p></li>
 </ul>
-<p>The slime team will continue to collaborate with the NVIDIA team to contribute more complete FP8 training infrastructure to the community.</p>
 </section>
-<hr class="docutils" />
-<section id="int4-training-examples">
-<h2>INT4 Training Examples<a class="headerlink" href="#int4-training-examples" title="Link to this heading">#</a></h2>
+</section>
+<section id="int4-qat-training">
+<h2>INT4 QAT Training<a class="headerlink" href="#int4-qat-training" title="Link to this heading">#</a></h2>
 <p>This guide provides examples for INT4 STE (Straight-Through Estimator) training and INT4 inference. Utilizing INT4 inference significantly improves throughput, thereby accelerating the training pipeline (specifically during the rollout generation phase).</p>
 <section id="id1">
-<h3>Files<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">run-moonlight-16B-A3B-int4.sh</span></code>: Launch script for <strong>Moonlight-16B-A3B</strong> (INT4) on 4x H200 GPUs.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">run-qwen3‑30B‑A3B-int4.sh</span></code>: Launch script for <strong>Qwen3‑30B‑A3B</strong> (INT4) on 8x H200 GPUs.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">run-qwen3-235B-A22B-int4.sh</span></code>: Launch script for <strong>Qwen3-235B-A22B</strong> (INT4) on 64x H200 GPUs.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">run-kimi-k2-Thinking-int4.sh</span></code>: Launch script for <strong>Kimi-k2-Thinking</strong> (INT4) on 256x H200 GPUs.</p></li>
-</ul>
-</section>
-<section id="id2">
-<h3>Quick Start<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<section id="convert-huggingface-weights-to-int4">
-<h4>1. Convert HuggingFace Weights to INT4<a class="headerlink" href="#convert-huggingface-weights-to-int4" title="Link to this heading">#</a></h4>
-<p>First, download the PTQ (Post-Training Quantization) calibration dataset from HuggingFace:
-<a class="reference external" href="https://huggingface.co/datasets/Salesforce/wikitext/tree/main/wikitext-2-raw-v1">https://huggingface.co/datasets/Salesforce/wikitext/tree/main/wikitext-2-raw-v1</a></p>
-<p>Next, use the <code class="docutils literal notranslate"><span class="pre">tools/convert_hf_to_hf_int4.py</span></code> script to convert BF16 weights to INT4 format. Ensure that the <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> parameter points to a directory where <code class="docutils literal notranslate"><span class="pre">config.json</span></code> contains the correct <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>. slime will automatically utilize INT4 quantization during weight updates.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/convert_hf_to_hf_int4.py<span class="w"> </span><span class="se">\</span>
+<h3>Quick Start<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Convert HuggingFace Weights to INT4
+First, download the PTQ (Post-Training Quantization) calibration dataset from HuggingFace:
+<a class="reference external" href="https://huggingface.co/datasets/Salesforce/wikitext/tree/main/wikitext-2-raw-v1">https://huggingface.co/datasets/Salesforce/wikitext/tree/main/wikitext-2-raw-v1</a></p></li>
+</ol>
+<p>Next, use the <code class="docutils literal notranslate"><span class="pre">tools/convert_hf_to_int4.py</span></code> script to convert BF16 weights to INT4 format. Ensure that the <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> parameter points to a directory where <code class="docutils literal notranslate"><span class="pre">config.json</span></code> contains the correct <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>. slime will automatically utilize INT4 quantization during weight updates.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/convert_hf_to_int4.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--input-dir<span class="w"> </span>/path/to/your/original/models<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-dir<span class="w"> </span>/path/to/your/save/models<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data-dir<span class="w"> </span>/path/to/your/wikitext
 </pre></div>
 </div>
-</section>
-<section id="start-int4-training">
-<h4>2. Start INT4 Training<a class="headerlink" href="#start-int4-training" title="Link to this heading">#</a></h4>
+<p>Note: If you only hope to run with INT4 rollout, you only need to set the <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> to the converted INT4 checkpoint.</p>
+<ol class="arabic simple" start="2">
+<li><p>Start INT4 QAT Training</p></li>
+</ol>
 <p>You need to configure the specific environment variables for quantization settings.</p>
 <p><strong>Environment Variables:</strong></p>
 <ul class="simple">
@@ -580,22 +577,21 @@ document.write(`
 </div>
 <p><strong>Launch Commands:</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Moonlight-16B-A3B Int4 training</span>
-bash<span class="w"> </span>examples/low_precision/run-moonlight-16B-A3B-int4.sh
+bash<span class="w"> </span>scripts/low_precision/run-moonlight-16B-A3B-int4.sh
 
 <span class="c1"># Qwen3‑30B‑A3B Int4 training</span>
-bash<span class="w"> </span>examples/low_precision/run-qwen3‑30B‑A3B-int4.sh
+bash<span class="w"> </span>scripts/low_precision/run-qwen3‑30B‑A3B-int4.sh
 
 <span class="c1"># Qwen3-235B-A22B Int4 training (8 nodes)</span>
-bash<span class="w"> </span>examples/low_precision/run-qwen3-235B-A22B-int4.sh
+bash<span class="w"> </span>scripts/low_precision/run-qwen3-235B-A22B-int4.sh
 
 <span class="c1"># Kimi-k2-Thinking Int4 training (32 nodes)</span>
-bash<span class="w"> </span>examples/low_precision/run-kimi-k2-Thinking-int4.sh
+bash<span class="w"> </span>scripts/low_precision/run-kimi-k2-Thinking-int4.sh
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>For multi-node environments, please start the Ray service according to your cluster configuration.</p></li>
 </ul>
-</section>
 </section>
 </section>
 </section>
@@ -611,6 +607,24 @@ bash<span class="w"> </span>examples/low_precision/run-kimi-k2-Thinking-int4.sh
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="speculative-decoding.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Speculative Decoding</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fault-tolerance.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fault Tolerance</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -627,17 +641,15 @@ bash<span class="w"> </span>examples/low_precision/run-kimi-k2-Thinking-int4.sh
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files">Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-explanation">Quick Explanation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#todo">TODO</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#int4-training-examples">INT4 Training Examples</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Files</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Quick Start</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-huggingface-weights-to-int4">1. Convert HuggingFace Weights to INT4</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#start-int4-training">2. Start INT4 Training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8-rollout-and-bf16-training">FP8 rollout and BF16 training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8-rollout-and-fp8-training">FP8 rollout and FP8 training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-explanation">Quick Explanation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo">TODO</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#int4-qat-training">INT4 QAT Training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Quick Start</a></li>
 </ul>
 </li>
 </ul>
@@ -691,8 +703,8 @@ By slime Team
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

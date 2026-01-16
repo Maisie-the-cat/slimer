@@ -45,13 +45,13 @@
     <script src="../_static/copybutton.js?v=ccdb6887"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'advanced/fault-torlance';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'advanced/fault-tolerance';</script>
     <script src="../_static/js/lang-toggle.js?v=8d03b7be"></script>
     <link rel="icon" href="../_static/logo.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="在 Megatron-LM 中快速支持新模型架构" href="arch-support-beyond-megatron.html" />
-    <link rel="prev" title="投机采样" href="speculative-decoding.html" />
+    <link rel="next" title="PD 分离" href="pd-disaggregation.html" />
+    <link rel="prev" title="低精度训练" href="low-precision.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="zh"/>
     <meta name="docbuild:last-update" content="2026 年 01 月 16 日"/>
@@ -184,9 +184,10 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../_examples_synced/reproducibility/README.html">Reproducibility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="speculative-decoding.html">投机采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low-precision.html">低精度训练</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">容灾</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arch-support-beyond-megatron.html">在 Megatron-LM 中快速支持新模型架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pd-disaggregation.html">PD 分离</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arch-support-beyond-megatron.html">在 Megatron-LM 中快速支持新模型架构</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">其他用法</span></p>
 <ul class="nav bd-sidenav">
@@ -279,7 +280,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/blob/main/advanced/fault-torlance.md?plain=1" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/blob/main/advanced/fault-tolerance.md?plain=1" target="_blank"
    class="btn btn-sm btn-source-file-button dropdown-item"
    title="Show source"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -296,7 +297,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/edit/main/advanced/fault-torlance.md" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/edit/main/advanced/fault-tolerance.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -313,7 +314,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2Fadvanced/fault-torlance.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2Fadvanced/fault-tolerance.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="创建议题"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -343,7 +344,7 @@
       
       
       
-      <li><a href="../_sources/advanced/fault-torlance.md" target="_blank"
+      <li><a href="../_sources/advanced/fault-tolerance.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="下载源文件"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -476,20 +477,20 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="speculative-decoding.html"
+       href="low-precision.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">上一页</p>
-        <p class="prev-next-title">投机采样</p>
+        <p class="prev-next-title">低精度训练</p>
       </div>
     </a>
     <a class="right-next"
-       href="arch-support-beyond-megatron.html"
+       href="pd-disaggregation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">下一页</p>
-        <p class="prev-next-title">在 Megatron-LM 中快速支持新模型架构</p>
+        <p class="prev-next-title">PD 分离</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
