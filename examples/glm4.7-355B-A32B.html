@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GLM-4.5 with 64xH100 &#8212; slime</title>
+    <title>GLM-4.7 with 64xH100 &#8212; slime</title>
   
   
   
@@ -48,7 +48,7 @@
     <script src="../_static/copybutton.js?v=ccdb6887"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/glm4.5-355B-A32B';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/glm4.7-355B-A32B';</script>
     <script src="../_static/js/lang-toggle.js?v=8d03b7be"></script>
     <link rel="icon" href="../_static/logo.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0.1" />
-    <meta name="docbuild:last-update" content="Mar 18, 2026"/>
+    <meta name="docbuild:last-update" content="Mar 22, 2026"/>
   </head>
   
   
@@ -167,7 +167,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="glm4.7-30B-A3B.html">GLM-4.7-Flash with 8×H100</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qwen3-30B-A3B.html">Qwen3-30B-A3B with 8xH100</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">GLM-4.5 with 64xH100</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">GLM-4.7 with 64xH100</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek-r1.html">DeepSeek R1 with 128xH100</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Features</span></p>
@@ -280,7 +280,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/blob/main/examples/glm4.5-355B-A32B.md?plain=1" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/blob/main/examples/glm4.7-355B-A32B.md?plain=1" target="_blank"
    class="btn btn-sm btn-source-file-button dropdown-item"
    title="Show source"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -297,7 +297,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/edit/main/examples/glm4.5-355B-A32B.md" target="_blank"
+      <li><a href="https://github.com/THUDM/slime/edit/main/examples/glm4.7-355B-A32B.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -314,7 +314,7 @@
       
       
       
-      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2Fexamples/glm4.5-355B-A32B.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/THUDM/slime/issues/new?title=Issue%20on%20page%20%2Fexamples/glm4.7-355B-A32B.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -344,7 +344,7 @@
       
       
       
-      <li><a href="../_sources/examples/glm4.5-355B-A32B.md" target="_blank"
+      <li><a href="../_sources/examples/glm4.7-355B-A32B.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -420,7 +420,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>GLM-4.5 with 64xH100</h1>
+    <h1>GLM-4.7 with 64xH100</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -430,14 +430,18 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-setup">Environment Setup</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-the-training">Executing the Training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-preparation">Environment Preparation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-model">Download Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-checkpoint">Convert Checkpoint</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-training">Run Training</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-introduction">Parameter Introduction</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#perf-args">PERF_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grpo-args">GRPO_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizer-args">OPTIMIZER_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-args">SGLANG_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#misc-args">MISC_ARGS</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#moe-configuration">MoE Configuration</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mtp-speculative-decoding-inference-acceleration">MTP Speculative Decoding (Inference Acceleration)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mtp-training">MTP Training</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-node-support">Multi-Node Support</a></li>
 </ul>
 </li>
 </ul>
@@ -454,18 +458,29 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="glm-4-5-with-64xh100">
-<h1>GLM-4.5 with 64xH100<a class="headerlink" href="#glm-4-5-with-64xh100" title="Link to this heading">#</a></h1>
-<p>This is an example of doing GLM-4.5 RL training using 64xH100 GPUs.</p>
-<section id="environment-setup">
-<h2>Environment Setup<a class="headerlink" href="#environment-setup" title="Link to this heading">#</a></h2>
-<p>For instructions on setting up the environment and downloading data, please refer to <a class="reference internal" href="qwen3-4B.html"><span class="std std-doc">Example: Qwen3-4B</span></a>.</p>
-<p>First, you will need to download GLM-4.5 to a directory accessible by all machines (hereinafter referred to as <code class="docutils literal notranslate"><span class="pre">$BASE_DIR</span></code>):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>zai-org/GLM-4.5<span class="w"> </span>--local-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.5-355B-A32B
+  <section class="tex2jax_ignore mathjax_ignore" id="glm-4-7-with-64xh100">
+<h1>GLM-4.7 with 64xH100<a class="headerlink" href="#glm-4-7-with-64xh100" title="Link to this heading">#</a></h1>
+<section id="environment-preparation">
+<h2>Environment Preparation<a class="headerlink" href="#environment-preparation" title="Link to this heading">#</a></h2>
+<p>The environment setup and dataset download are the same as for the Qwen3-4B model. You can refer to <a class="reference internal" href="qwen3-4B.html"><span class="std std-doc">Example: Qwen3-4B Model</span></a>, replacing mentions of Qwen3-4B with GLM-4.7.</p>
+<section id="prerequisites">
+<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h3>
+<p>GLM-4.7 follows the standard slime Docker environment. For multi-node launches, make sure all nodes can access the same <code class="docutils literal notranslate"><span class="pre">$BASE_DIR</span></code> path and unset proxy variables before starting Ray workers:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">unset</span><span class="w"> </span>http_proxy<span class="w"> </span>https_proxy<span class="w"> </span>HTTP_PROXY<span class="w"> </span>HTTPS_PROXY
 </pre></div>
 </div>
-<p>Next, we need to convert the huggingface checkpoint into the torch_dist format with 2 nodes, each with 8 GPUs:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>slime/
+</section>
+<section id="download-model">
+<h3>Download Model<a class="headerlink" href="#download-model" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>zai-org/GLM-4.7<span class="w"> </span>--local-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.7-355B-A32B
+</pre></div>
+</div>
+</section>
+<section id="convert-checkpoint">
+<h3>Convert Checkpoint<a class="headerlink" href="#convert-checkpoint" title="Link to this heading">#</a></h3>
+<p>To convert the Hugging Face checkpoint to torch_dist format, use 2 nodes x 8 GPUs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/root/slime
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
 <span class="nb">source</span><span class="w"> </span>scripts/models/glm4.5-355B-A32B.sh
 <span class="nv">PYTHONPATH</span><span class="o">=</span>/root/Megatron-LM/<span class="w"> </span>torchrun<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>--nproc-per-node<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
@@ -473,49 +488,39 @@
 <span class="w">   </span>--nnodes<span class="o">=</span><span class="m">2</span><span class="w"> </span>--node-rank<span class="w"> </span><span class="si">${</span><span class="nv">NODE_RANK</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>tools/convert_hf_to_torch_dist.py<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span><span class="si">${</span><span class="nv">MODEL_ARGS</span><span class="p">[@]</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>--hf-checkpoint<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.5-355B-A32B/<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>--save<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.5-355B-A32B_torch_dist/
+<span class="w">   </span>--hf-checkpoint<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.7-355B-A32B/<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>--save<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.7-355B-A32B_torch_dist/
 </pre></div>
 </div>
-<p>Here, <code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code> is the IP of node0, and <code class="docutils literal notranslate"><span class="pre">NODE_RANK</span></code> indicates the node’s index, both configured similarly to a multi-node <code class="docutils literal notranslate"><span class="pre">torchrun</span></code> setup.</p>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code> is the IP of node0, and <code class="docutils literal notranslate"><span class="pre">NODE_RANK</span></code> is the node index, configured just like a multi-node <code class="docutils literal notranslate"><span class="pre">torchrun</span></code> job.</p>
 </section>
-<section id="executing-the-training">
-<h2>Executing the Training<a class="headerlink" href="#executing-the-training" title="Link to this heading">#</a></h2>
-<p>On node0, run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>slime/
-bash<span class="w"> </span>scripts/run-glm4.5-355B-A32B.sh
-</pre></div>
-</div>
-<p>On other nodes, you need to join the Ray cluster with the following command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ray<span class="w"> </span>start<span class="w"> </span>--address<span class="o">=</span><span class="si">${</span><span class="nv">MASTER_ADDR</span><span class="si">}</span>:6379<span class="w"> </span>--num-gpus<span class="w"> </span><span class="m">8</span><span class="w"> </span>--node-ip-address<span class="w"> </span><span class="si">${</span><span class="nv">WORKER_IP</span><span class="si">}</span><span class="w"> </span>--disable-usage-stats<span class="s2">&quot;</span>
-</pre></div>
-</div>
-<p>Alternatively, if you have a list of all node IPs, for example, an MPI hostfile (where each line is <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">slot=8</span></code>), you can add the following commands after the <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">start</span> <span class="pre">--head</span></code> command in <code class="docutils literal notranslate"><span class="pre">scripts/run-glm4.5-355B-A32B.sh.sh</span></code>. This allows you to execute the training entirely from node0:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>WORKER_IP<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span><span class="s1">&#39;{print $1}&#39;</span><span class="w"> </span><span class="nv">$BASE_DIR</span>/mpi_hostfile<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$WORKER_IP</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$MASTER_ADDR</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="k">continue</span>
-<span class="w">  </span><span class="k">fi</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Starting Ray worker on </span><span class="si">${</span><span class="nv">WORKER_IP</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">  </span>ssh<span class="w"> </span>root@<span class="s2">&quot;</span><span class="si">${</span><span class="nv">WORKER_IP</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">&quot;pkill -9 sglang ; ray stop --force ; pkill -9 python ; ray start --address=</span><span class="si">${</span><span class="nv">MASTER_ADDR</span><span class="si">}</span><span class="s2">:6379 --num-gpus 8 --node-ip-address </span><span class="si">${</span><span class="nv">WORKER_IP</span><span class="si">}</span><span class="s2"> --disable-usage-stats&quot;</span><span class="w"> </span><span class="p">&amp;</span>
-<span class="k">done</span>
-<span class="nb">wait</span>
+</section>
+<section id="run-training">
+<h2>Run Training<a class="headerlink" href="#run-training" title="Link to this heading">#</a></h2>
+<p>Execute the training script from node0:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/root/slime
+<span class="nb">export</span><span class="w"> </span><span class="nv">BASE_DIR</span><span class="o">=</span>/shared/path<span class="w">  </span><span class="c1"># accessible by all nodes</span>
+bash<span class="w"> </span>scripts/run-glm4.7-355B-A32B.sh
 </pre></div>
 </div>
 <section id="parameter-introduction">
 <h3>Parameter Introduction<a class="headerlink" href="#parameter-introduction" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SCRIPT_DIR</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span>--<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>dirname<span class="w"> </span>--<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">&amp;</span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">&quot;</span>
-<span class="nb">source</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_DIR</span><span class="si">}</span><span class="s2">/models/glm4.5-355B-A32B.sh&quot;</span>
+<p>Here, we briefly introduce the key parts in the <a class="reference external" href="https://github.com/THUDM/slime/blob/main/scripts/run-glm4.7-355B-A32B.sh">run-glm4.7-355B-A32B.sh</a> script.</p>
+<section id="moe-configuration">
+<h4>MoE Configuration<a class="headerlink" href="#moe-configuration" title="Link to this heading">#</a></h4>
+<p>GLM-4.7 is a Mixture-of-Experts (MoE) model with 160 routed experts (top-8 activation) and shared experts. It has 92 layers: 3 dense layers + 89 MoE layers.</p>
+<ol class="arabic">
+<li><p>To support GLM-4.7 on 64xH100, we enable Megatron’s CPU Adam to save GPU memory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OPTIMIZER_ARGS</span><span class="o">=(</span>
+<span class="w">   </span>...
+<span class="w">   </span>--optimizer-cpu-offload
+<span class="w">   </span>--overlap-cpu-optimizer-d2h-h2d
+<span class="w">   </span>--use-precision-aware-optimizer
+<span class="o">)</span>
 </pre></div>
 </div>
-<p>This reads the model’s config from <a class="reference external" href="https://github.com/THUDM/slime/blob/main/scripts/models/glm4.5-355B-A32B.sh">scripts/models/glm4.5-355B-A32B.sh</a>. These configs are all Megatron parameters. When training with Megatron, it cannot read the model config from the checkpoint, so we need to configure it ourselves. We provide some examples in <a class="reference external" href="https://github.com/THUDM/slime/tree/main/scripts/models/">scripts/models</a>.</p>
-<section id="perf-args">
-<h4>PERF_ARGS<a class="headerlink" href="#perf-args" title="Link to this heading">#</a></h4>
-<p>A set of Megatron parallelism parameters. Only <code class="docutils literal notranslate"><span class="pre">--use-dynamic-batch-size</span></code> and <code class="docutils literal notranslate"><span class="pre">--max-tokens-per-gpu</span></code> are added by slime.</p>
-<p>For the Megatron part, we have configured TP8, PP4, CP2, and EP16.</p>
-<p><code class="docutils literal notranslate"><span class="pre">max_tokens_per_gpu</span></code> refers to the maximum number of tokens each GPU can process. When <code class="docutils literal notranslate"><span class="pre">use_dynamic_batch_size</span></code> is enabled, it will pack data of varying lengths within a batch as close to <code class="docutils literal notranslate"><span class="pre">max_tokens_per_gpu</span></code>. If a single data item exceeds <code class="docutils literal notranslate"><span class="pre">max_tokens_per_gpu</span></code>, it will form its own batch without truncation. When context parallelism (CP) is enabled, it allows CP GPUs to share a total length of <code class="docutils literal notranslate"><span class="pre">CP</span> <span class="pre">*</span> <span class="pre">max_tokens_per_gpu</span></code> tokens.</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">dynamic_batch_size</span></code> is enabled, the traditional <code class="docutils literal notranslate"><span class="pre">micro_batch_size</span></code> is ignored.</p>
-<p>⚠️ slime always trains the model using data packing and strictly guarantees per-sample or per-token loss. This means enabling dynamic batch size will not affect the loss calculation. It is recommended to enable it.</p>
+</li>
+<li><p>Enable MoE optimization in Megatron. For the provided 64xH100 example, we use TP=8, PP=4, CP=2, and EP=16:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PERF_ARGS</span><span class="o">=(</span>
 <span class="w">   </span>--tensor-model-parallel-size<span class="w"> </span><span class="m">8</span>
 <span class="w">   </span>--sequence-parallel
@@ -523,85 +528,96 @@ bash<span class="w"> </span>scripts/run-glm4.5-355B-A32B.sh
 <span class="w">   </span>--context-parallel-size<span class="w"> </span><span class="m">2</span>
 <span class="w">   </span>--expert-model-parallel-size<span class="w"> </span><span class="m">16</span>
 <span class="w">   </span>--expert-tensor-parallel-size<span class="w"> </span><span class="m">1</span>
-
-<span class="w">   </span>--recompute-granularity<span class="w"> </span>full
-<span class="w">   </span>--recompute-method<span class="w"> </span>uniform
-<span class="w">   </span>--recompute-num-layers<span class="w"> </span><span class="m">1</span>
-
+<span class="w">   </span>...
 <span class="w">   </span>--use-dynamic-batch-size
 <span class="w">   </span>--max-tokens-per-gpu<span class="w"> </span><span class="m">16384</span>
 <span class="o">)</span>
 </pre></div>
 </div>
-</section>
-<section id="grpo-args">
-<h4>GRPO_ARGS<a class="headerlink" href="#grpo-args" title="Link to this heading">#</a></h4>
-<p>Currently, these are some GRPO-related parameters in slime:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GRPO_ARGS</span><span class="o">=(</span>
-<span class="w">   </span>--advantage-estimator<span class="w"> </span>grpo
-<span class="w">   </span>--use-kl-loss
-<span class="w">   </span>--kl-loss-coef<span class="w"> </span><span class="m">0</span>.00
-<span class="w">   </span>--kl-loss-type<span class="w"> </span>low_var_kl
-<span class="w">   </span>--entropy-coef<span class="w"> </span><span class="m">0</span>.00
-<span class="w">   </span>--eps-clip<span class="w"> </span><span class="m">0</span>.2
-<span class="w">   </span>--eps-clip-high<span class="w"> </span><span class="m">0</span>.28
-<span class="o">)</span>
-</pre></div>
-</div>
-<p>If you wish to train without loading the reference model, you need to remove <code class="docutils literal notranslate"><span class="pre">--use-kl-loss</span></code> and set <code class="docutils literal notranslate"><span class="pre">--kl-coef</span> <span class="pre">0.00</span></code> (the default value is 0).</p>
-</section>
-<section id="optimizer-args">
-<h4>OPTIMIZER_ARGS<a class="headerlink" href="#optimizer-args" title="Link to this heading">#</a></h4>
-<p>We have configured CPU Adam with the following parameters to save GPU memory.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OPTIMIZER_ARGS</span><span class="o">=(</span>
-<span class="w">   </span>...
-
-<span class="w">   </span>--optimizer-cpu-offload
-<span class="w">   </span>--overlap-cpu-optimizer-d2h-h2d
-<span class="w">   </span>--use-precision-aware-optimizer
-<span class="o">)</span>
-</pre></div>
-</div>
-</section>
-<section id="sglang-args">
-<h4>SGLANG_ARGS<a class="headerlink" href="#sglang-args" title="Link to this heading">#</a></h4>
-<p>These are the parameters required by sglang. Here, <code class="docutils literal notranslate"><span class="pre">--rollout-num-gpus-per-engine</span></code> basically corresponds to sglang’s <code class="docutils literal notranslate"><span class="pre">tp_size</span></code>. Other sglang parameters are passed to slime by adding a <code class="docutils literal notranslate"><span class="pre">--sglang-</span></code> prefix.</p>
+</li>
+<li><p>Enable MoE optimization in SGLang with DP attention:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_ARGS</span><span class="o">=(</span>
 <span class="w">   </span>--rollout-num-gpus-per-engine<span class="w"> </span><span class="m">32</span>
 <span class="w">   </span>--sglang-mem-fraction-static<span class="w"> </span><span class="m">0</span>.7
 <span class="w">   </span>--sglang-enable-dp-attention
 <span class="w">   </span>--sglang-dp-size<span class="w"> </span><span class="m">4</span>
-<span class="o">)</span>
-</pre></div>
-</div>
-</section>
-<section id="misc-args">
-<h4>MISC_ARGS<a class="headerlink" href="#misc-args" title="Link to this heading">#</a></h4>
-<p>Some additional Megatron configurations. Note that Megatron’s deepep is configured here.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MISC_ARGS</span><span class="o">=(</span>
+<span class="w">   </span>--sglang-ep-size<span class="w"> </span><span class="m">32</span>
+<span class="w">   </span>--sglang-enable-dp-lm-head
+<span class="w">   </span>--sglang-moe-dense-tp-size<span class="w"> </span><span class="m">1</span>
 <span class="w">   </span>...
-
-<span class="w">   </span><span class="c1"># use deepep for megatron</span>
-<span class="w">   </span>--moe-enable-deepep
-<span class="w">   </span>--moe-token-dispatcher-type<span class="w"> </span>flex
 <span class="o">)</span>
 </pre></div>
 </div>
+</li>
+</ol>
+</section>
+<section id="mtp-speculative-decoding-inference-acceleration">
+<h4>MTP Speculative Decoding (Inference Acceleration)<a class="headerlink" href="#mtp-speculative-decoding-inference-acceleration" title="Link to this heading">#</a></h4>
+<p>GLM-4.7 includes MTP (Multi-Token Prediction) layers that can be used for speculative decoding during inference to speed up rollout generation. To enable this, add the following to <code class="docutils literal notranslate"><span class="pre">SGLANG_ARGS</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_ARGS</span><span class="o">=(</span>
+<span class="w">   </span>...
+<span class="w">   </span><span class="c1"># MTP speculative decoding (EAGLE)</span>
+<span class="w">   </span>--sglang-speculative-algorithm<span class="w"> </span>EAGLE
+<span class="w">   </span>--sglang-speculative-num-steps<span class="w"> </span><span class="m">3</span>
+<span class="w">   </span>--sglang-speculative-eagle-topk<span class="w"> </span><span class="m">1</span>
+<span class="w">   </span>--sglang-speculative-num-draft-tokens<span class="w"> </span><span class="m">4</span>
+<span class="o">)</span>
+</pre></div>
+</div>
+<p>This lets SGLang use the model’s MTP layer as the draft model for EAGLE-style speculative decoding.</p>
+<blockquote>
+<div><p>⚠️ <strong>Note</strong>: Speculative decoding requires additional GPU memory. If you encounter OOM issues, try reducing <code class="docutils literal notranslate"><span class="pre">--sglang-mem-fraction-static</span></code> or disabling speculative decoding.</p>
+</div></blockquote>
+</section>
+<section id="mtp-training">
+<h4>MTP Training<a class="headerlink" href="#mtp-training" title="Link to this heading">#</a></h4>
+<p>slime also supports training the MTP layers jointly with the main model for GLM-4.7. When enabled, the relevant arguments are:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add MTP layer count to model config</span>
+<span class="nv">MODEL_ARGS</span><span class="o">+=(</span>--mtp-num-layers<span class="w"> </span><span class="m">1</span><span class="o">)</span>
+
+<span class="c1"># Enable MTP training</span>
+<span class="nv">MTP_ARGS</span><span class="o">=(</span>
+<span class="w">   </span>--enable-mtp-training
+<span class="w">   </span>--mtp-loss-scaling-factor<span class="w"> </span><span class="m">0</span>.2
+<span class="o">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--mtp-num-layers</span> <span class="pre">1</span></code>: Tells Megatron to load the MTP layer from the checkpoint.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--enable-mtp-training</span></code>: Enables gradient computation for MTP layers. Without this flag, the MTP layer is loaded but frozen.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--mtp-loss-scaling-factor</span> <span class="pre">0.2</span></code>: Weight of the MTP loss relative to the main policy loss. Default is 0.2.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Note</strong>: MTP training for GLM-4.7 relies on <code class="docutils literal notranslate"><span class="pre">GLM4MoEBridge</span></code> (in <code class="docutils literal notranslate"><span class="pre">slime_plugins/mbridge/glm4moe.py</span></code>) to map regular and MTP weights between HuggingFace and Megatron formats.</p>
+</div></blockquote>
+</section>
+<section id="multi-node-support">
+<h4>Multi-Node Support<a class="headerlink" href="#multi-node-support" title="Link to this heading">#</a></h4>
+<p>This example already targets multi-node training. Before launching:</p>
+<ul class="simple">
+<li><p>Place the model checkpoints and datasets on a path accessible by all nodes.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code> to an address reachable by all nodes.</p></li>
+<li><p>Unset proxy variables before starting Ray workers.</p></li>
+<li><p>Provide a <code class="docutils literal notranslate"><span class="pre">HOSTFILE</span></code> listing worker IPs (one per line) and export <code class="docutils literal notranslate"><span class="pre">HOSTFILE=/path/to/hostfile</span></code> before launching.</p></li>
+<li><p>Adjust parallelism coherently. The default example uses TP=8, PP=4, EP=16, CP=2, while rollout uses 32 GPUs per engine with SGLang DP attention.</p></li>
+</ul>
+<p>If your rollout GPU count does not divide the expert count cleanly, you can use <code class="docutils literal notranslate"><span class="pre">--sglang-ep-num-redundant-experts</span></code> to add redundant experts.</p>
 </section>
 </section>
 </section>
 <section id="fp8-rollout">
 <h2>FP8 Rollout<a class="headerlink" href="#fp8-rollout" title="Link to this heading">#</a></h2>
-<p>The open-source FP8 checkpoint of GLM-4.5 is of per-channel quantization, which could not enable deepep in SGLang. We can use the tool scripts within slime to convert an FP8 checkpoint of 128x128 per-block quant:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/convert_hf_to_fp8.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--model-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.5-355B-A32B/<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--save-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.5-355B-A32B-FP8/<span class="w"> </span><span class="se">\</span>
+<p>The open-source FP8 checkpoint of GLM-4.7 uses per-channel quantization, which cannot currently enable DeepEP in SGLang. You can convert it to a 128x128 per-block FP8 checkpoint with the tool provided in slime:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/root/slime
+python<span class="w"> </span>tools/convert_hf_to_fp8.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.7-355B-A32B/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--save-dir<span class="w"> </span><span class="nv">$BASE_DIR</span>/GLM-4.7-355B-A32B-FP8/<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--strategy<span class="w"> </span>block<span class="w"> </span>--block-size<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--max-workers<span class="w"> </span><span class="m">4</span>
 </pre></div>
 </div>
-<p>Then, simply change <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> to <code class="docutils literal notranslate"><span class="pre">$BASE_DIR/GLM-4.5-355B-A32B-FP8/</span></code> to enable FP8 rollout.</p>
-<p>And exemplar <code class="docutils literal notranslate"><span class="pre">SGLANG_ARGS</span></code> for FP8 is:</p>
+<p>Then switch <code class="docutils literal notranslate"><span class="pre">--hf-checkpoint</span></code> to <code class="docutils literal notranslate"><span class="pre">$BASE_DIR/GLM-4.7-355B-A32B-FP8/</span></code> to enable FP8 rollout.</p>
+<p>An example FP8 <code class="docutils literal notranslate"><span class="pre">SGLANG_ARGS</span></code> setup is:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_ARGS</span><span class="o">=(</span>
 <span class="w">   </span>--rollout-num-gpus-per-engine<span class="w"> </span><span class="m">32</span>
 <span class="w">   </span>--sglang-mem-fraction-static<span class="w"> </span><span class="m">0</span>.7
@@ -611,6 +627,11 @@ bash<span class="w"> </span>scripts/run-glm4.5-355B-A32B.sh
 <span class="w">   </span>--sglang-moe-dense-tp-size<span class="w"> </span><span class="m">1</span>
 <span class="w">   </span>--sglang-enable-dp-lm-head
 <span class="w">   </span>--sglang-cuda-graph-bs<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">128</span><span class="k">)</span>
+
+<span class="w">   </span>--sglang-speculative-algorithm<span class="w"> </span>EAGLE
+<span class="w">   </span>--sglang-speculative-num-steps<span class="w"> </span><span class="m">3</span>
+<span class="w">   </span>--sglang-speculative-eagle-topk<span class="w"> </span><span class="m">1</span>
+<span class="w">   </span>--sglang-speculative-num-draft-tokens<span class="w"> </span><span class="m">4</span>
 
 <span class="w">   </span>--sglang-moe-a2a-backend<span class="w"> </span>deepep
 <span class="w">   </span>--sglang-deepep-mode<span class="w"> </span>auto
@@ -667,14 +688,18 @@ bash<span class="w"> </span>scripts/run-glm4.5-355B-A32B.sh
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-setup">Environment Setup</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-the-training">Executing the Training</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-preparation">Environment Preparation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-model">Download Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-checkpoint">Convert Checkpoint</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-training">Run Training</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-introduction">Parameter Introduction</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#perf-args">PERF_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grpo-args">GRPO_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizer-args">OPTIMIZER_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-args">SGLANG_ARGS</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#misc-args">MISC_ARGS</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#moe-configuration">MoE Configuration</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mtp-speculative-decoding-inference-acceleration">MTP Speculative Decoding (Inference Acceleration)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mtp-training">MTP Training</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-node-support">Multi-Node Support</a></li>
 </ul>
 </li>
 </ul>
@@ -713,7 +738,7 @@ By slime Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Mar 18, 2026.
+  Last updated on Mar 22, 2026.
   <br/>
 </p>
   </div>
